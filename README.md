@@ -1,19 +1,35 @@
 # Comer e Amar Tapas — website
 
 Proposta de website para o restaurante Comer e Amar Tapas (Paredes).
-Ficheiro único (`index.html`), sem dependências nem passo de compilação.
+HTML, CSS e JavaScript simples, sem dependências nem passo de compilação.
+
+## Estrutura
+```
+index.html          conteúdo e estrutura da página
+css/styles.css      estilos (cores e tema nas variáveis em :root)
+js/main.js          comportamento (slideshow, carta, galeria, horário, avaliações)
+assets/img/         fotografias dos pratos
+assets/logo.png     logótipo (usado como máscara, ganha a cor do tema)
+assets/favicon.png  ícone do separador
+```
+
+## Testar no computador
+Não abra o `index.html` com duplo clique: o navegador bloqueia o logótipo (máscara CSS) em `file://`.
+Na pasta do projeto, correr `python3 -m http.server 8000` e abrir http://localhost:8000
+(ou usar a extensão Live Server do VS Code).
 
 ## Ver online com GitHub Pages
-1. Repositório → **Settings** → **Pages**.
-2. Em **Build and deployment**, escolher **Deploy from a branch**, branch `main` e pasta `/ (root)`.
-3. Guardar. Ao fim de 1 a 2 minutos o site fica em `https://<utilizador>.github.io/<repositorio>/`.
+Settings → Pages → Deploy from a branch → `main` e `/ (root)`.
+O site fica em `https://<utilizador>.github.io/<repositorio>/`.
 
 ## Onde editar
-- Avaliações do Google: constante `REVIEWS` no script (a secção só aparece com dados reais).
-- WhatsApp: constante `WHATSAPP` (ex.: `'351910360108'`). Só se o restaurante usar este canal.
-- Preços: a estrutura da carta já prevê `<span class="dots"></span><span class="pr">0,00 €</span>` em cada prato.
-- Fotografias: estão embutidas em `P` (Base64). Em produção, converter para ficheiros WebP e referenciar por caminho.
+- Avaliações do Google: constante `REVIEWS` em `js/main.js` (a secção só mostra dados reais).
+- WhatsApp: constante `WHATSAPP` em `js/main.js` (ex.: `'351910360108'`).
+- Preços: cada prato da carta aceita `<span class="dots"></span><span class="pr">0,00 €</span>`.
+- Fotografias: substituir os ficheiros em `assets/img/` (manter os nomes ou atualizar o `index.html`).
 
 ## Antes de ir para produção
 - Acrescentar `og:image` e `og:url`.
-- Alojar as fontes localmente (privacidade) e substituir a foto do «Sobre nós» por uma do interior.
+- Converter as fotografias para WebP e criar tamanhos responsivos.
+- Alojar as fontes localmente (privacidade).
+- Substituir a foto do «Sobre nós» por uma do interior do restaurante.
