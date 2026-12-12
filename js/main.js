@@ -46,4 +46,11 @@ else q.innerHTML='<p class="empty">Esta secção está preparada para mostrar a 
 /* WhatsApp (opcional) */
 if(WHATSAPP){const w=$('#wa');w.href='https://wa.me/'+WHATSAPP;w.hidden=false}
 /* mapa só a pedido (privacidade) */
-$('#loadmap').onclick=()=>{$('#map').innerHTML='<iframe title="Mapa do Google com a localização do Comer e Amar, em Paredes" src="https://maps.google.com/maps?q=Rua%20Vitorino%20Le%C3%A3o%20Ramos%2067%2C%204580%20Paredes&z=16&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe>'};
+const loadMap=()=>{$('#map').innerHTML='<iframe title="Mapa do Google com a localização do Comer e Amar, em Paredes" src="https://maps.google.com/maps?q=Rua%20Vitorino%20Le%C3%A3o%20Ramos%2067%2C%204580%20Paredes&z=16&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe>'};
+$('#loadmap').onclick=loadMap;
+/* cookies: o mapa só carrega automaticamente com consentimento */
+const ck=$('#ck');let ch=null;try{ch=localStorage.getItem('cea-cookies')}catch(e){}
+const decide=v=>{try{localStorage.setItem('cea-cookies',v)}catch(e){}ck.hidden=true;if(v==='yes')loadMap()};
+$('#ck-yes').onclick=()=>decide('yes');$('#ck-no').onclick=()=>decide('no');
+$('#ck-open').onclick=e=>{e.preventDefault();ck.hidden=false;$('#ck-yes').focus()};
+if(ch==='yes')loadMap();else if(!ch)ck.hidden=false;

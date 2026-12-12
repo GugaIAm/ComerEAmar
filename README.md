@@ -29,6 +29,8 @@ O site fica em `https://<utilizador>.github.io/<repositorio>/`.
 - Fotografias: substituir os ficheiros em `assets/img/` (manter os nomes ou atualizar o `index.html`).
 
 ## Antes de ir para produção
+- Cookies: o mapa só carrega automaticamente depois de o visitante aceitar (escolha guardada no navegador). Rever o texto e a política de privacidade com o restaurante.
+- As fontes do Google carregam antes do consentimento: alojá-las localmente.
 - Acrescentar `og:image` e `og:url`.
 - Converter as fotografias para WebP e criar tamanhos responsivos.
 - Alojar as fontes localmente (privacidade).
