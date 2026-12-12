@@ -311,7 +311,7 @@ const run=()=>{clearInterval(tm);if(!paused)tm=setInterval(()=>show(si+1),5500)}
 run();
 /* carta: separadores e ligações diretas (#tapas, #cozinha, #sobremesas...) */
 const tabs=$$('.tabs [role=tab]'),panels=$$('.panel');
-function sel(id,f){const t=tabs.find(x=>x.dataset.id===id)||tabs[0];tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1});panels.forEach(p=>p.hidden=p.id!=='painel-'+t.dataset.id);t.scrollIntoView({block:'nearest',inline:'center',behavior:RM?'auto':'smooth'});if(f)t.focus()}
+function sel(id,f){const t=tabs.find(x=>x.dataset.id===id)||tabs[0];tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1});panels.forEach(p=>p.hidden=p.id!=='painel-'+t.dataset.id);const tb=$('.tabs');tb.scrollTo({left:t.offsetLeft-(tb.clientWidth-t.offsetWidth)/2,behavior:RM?'auto':'smooth'});if(f)t.focus({preventScroll:true})}
 tabs.forEach((t,i)=>{t.onclick=()=>{sel(t.dataset.id);history.replaceState(null,'','#'+t.dataset.id)};t.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();sel(tabs[(i+d+tabs.length)%tabs.length].dataset.id,true)}}});
 const hash=()=>{const id=location.hash.slice(1);if(tabs.some(x=>x.dataset.id===id)){sel(id);$('#carta').scrollIntoView({behavior:RM?'auto':'smooth'})}};
 addEventListener('hashchange',hash);sel('entradas');if(location.hash)hash();
